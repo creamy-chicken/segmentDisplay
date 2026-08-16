@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project name: Seven-Segment Display Mini Project</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="scroll-meter" aria-hidden="true"></div>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <div class="hero-content" data-reveal>
+          <h1 id="hero-title">
+            <span>Seven-Segment</span>
+            <span>Display</span>
+            <span>Mini</span>
+            <span>Project</span>
+          </h1>
+          <p class="hero-byline"></p>
+        </div>
+
+        <section class="showcase-workbench" aria-label="Hero project image" data-reveal>
+          <div class="hero-visual-note hero-photo">
+            <img src="hero.jpg" alt="Seven-segment display wired on a breadboard" />
+          </div>
+        </section>
+      </section>
+
+      <section id="overview" class="section intro-grid">
+        <div class="section-copy" data-reveal>
+          <p class="section-kicker">Project Snapshot</p>
+          <h2 class="balanced-heading">
+            <span>Shift register controlling</span>
+            <span>a seven-segment display</span>
+          </h2>
+          <p>
+            I made this project to continue learning about shift registers. I used a seven-segment display to make it
+            more challenging. I made two programs: counting up and a random number generator.
+          </p>
+        </div>
+
+        <div class="materials-panel" data-reveal>
+          <p>The materials I used are:</p>
+          <ul>
+            <li>74HC595 shift register</li>
+            <li>1 LTS - 4301C 7 segment display</li>
+            <li>8 220 Ω resistors</li>
+            <li>Arduino Nano microcontroller</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="code" class="section code-section" aria-labelledby="code-title">
+        <div class="section-copy" data-reveal>
+          <p class="section-kicker">Code</p>
+          <h2 id="code-title">counting up and a random number generator</h2>
+        </div>
+
+        <div class="code-window code-carousel" data-code-carousel data-reveal>
+          <div class="window-bar code-window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <p data-code-title>counting up</p>
+            <div class="code-controls">
+              <button type="button" data-code-previous aria-label="Previous code">&larr;</button>
+              <span data-code-count>1 / 2</span>
+              <button type="button" data-code-next aria-label="Next code">&rarr;</button>
+            </div>
+          </div>
+
+          <div class="code-frame">
+            <pre class="code-slide is-active" data-code-slide data-title="counting up"><code>#include &lt;Arduino.h&gt;
+
+// 1. Tell the computer what pins the shift register is on
+const int latchPin = 12; 
+const int clockPin = 13; 
+const int dataPin = 11;  
+
+int time = 400;
+
+const byte digitMap[] = {
+  0b11110110, // 0
+  0b10000100, // 1
+  0b01101110, // 2
+  0b11001110, // 3
+  0b10011100, // 4
+  0b11011010, // 5
+  0b11111010, // 6
+  0b10000110, // 7
+  0b11111110, // 8
+  0b11011110  // 9
+};
+
+void setup() {
+  pinMode(latchPin, OUTPUT);
+  pinMode(clockPin, OUTPUT);
+  pinMode(dataPin, OUTPUT);
+  delay(2000);
+}
+
+
+
+void displayNumber(int myNumber) {
+  digitalWrite(latchPin, LOW);                                // 1. Open the shifter gate
+  shiftOut(dataPin, clockPin, MSBFIRST, digitMap[myNumber]);  // 2. Push the raw bits out
+  digitalWrite(latchPin, HIGH);                               // 3. Close the gate to update the screen
+}
+
+void loop() {
+  for (int i = 0; i &lt; 10; i++) {
+    displayNumber(i);
+    delay(time);
+  }
+}</code></pre>
+
+            <pre class="code-slide" data-code-slide data-title="random number generator"><code>#include &lt;Arduino.h&gt;
+
+// 1. Tell the computer what pins the shift register is on
+const int latchPin = 12; 
+const int clockPin = 13; 
+const int dataPin = 11;
+const int buttonPin = 9;  
+
+int time = 400;
+
+const byte digitMap[] = {
+  0b11110110, // 0
+  0b10000100, // 1
+  0b01101110, // 2
+  0b11001110, // 3
+  0b10011100, // 4
+  0b11011010, // 5
+  0b11111010, // 6
+  0b10000110, // 7
+  0b11111110, // 8
+  0b11011110, // 9
+  0b00000000  // 10
+};
+
+void setup() {
+  pinMode(latchPin, OUTPUT);
+  pinMode(clockPin, OUTPUT);
+  pinMode(dataPin, OUTPUT);
+  pinMode(buttonPin, INPUT_PULLUP);
+  
+}
+
+
+
+void displayNumber(int myNumber) {
+  digitalWrite(latchPin, LOW);                                // 1. Open the shifter gate
+  shiftOut(dataPin, clockPin, MSBFIRST, digitMap[myNumber]);  // 2. Push the raw bits out
+  digitalWrite(latchPin, HIGH);                               // 3. Close the gate to update the screen
+}
+
+void loop() {
+  if (digitalRead(buttonPin) == LOW) {
+    displayNumber(random(0, 10));
+    delay(80);
+
+  
+}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="process" class="process-section" aria-label="Build process">
+        <article class="process-entry" data-reveal>
+          <p class="process-copy">
+            I begin testing out my seven-segment display. I tested it out by using a power supply and a variable
+            resistor.
+          </p>
+          <div class="process-media">
+            <div id="segment-test-carousel" class="process-carousel" data-carousel>
+              <button class="carousel-button previous" type="button" data-carousel-previous aria-label="Previous image">
+                &larr;
+              </button>
+              <div class="carousel-frame">
+                <img
+                  class="is-active"
+                  src="img1.jpg"
+                  alt="Seven-segment display tested with a power supply"
+                  loading="lazy"
+                />
+                <img src="img2.jpg" alt="Seven-segment display segment test" loading="lazy" />
+              </div>
+              <button class="carousel-button next" type="button" data-carousel-next aria-label="Next image">
+                &rarr;
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="process-entry" data-reveal>
+          <p class="process-copy">I made sure every single segment works.</p>
+          <div class="process-media">
+            <video src="vid1.mp4" controls preload="metadata" playsinline></video>
+          </div>
+        </article>
+
+        <article class="process-entry" data-reveal>
+          <p class="process-copy">Then I wired the seven-segment display to my microcontroller and shift register.</p>
+          <div class="process-media">
+            <img
+              class="rotated-photo"
+              src="img3.jpg"
+              alt="Seven-segment display wired to the microcontroller and shift register"
+              loading="lazy"
+            />
+          </div>
+        </article>
+
+        <article class="process-entry" data-reveal>
+          <p class="process-copy">I then programmed a simple count up to nine program.</p>
+          <div class="process-media">
+            <video src="vid2.mp4" controls preload="metadata" playsinline></video>
+          </div>
+        </article>
+
+        <article class="process-entry" data-reveal>
+          <p class="process-copy">
+            Then I began to make a random number generator with a display. I first added a button and made it turn on
+            the number 9.
+          </p>
+          <div class="process-media">
+            <video src="vid3.mp4" controls preload="metadata" playsinline></video>
+          </div>
+        </article>
+
+        <article class="process-entry" data-reveal>
+          <p class="process-copy">
+            Then I added a random aspect to make it a true random generator. Instead of having the number appear only
+            when the button is pressed,the button held its state while waiting for button clicks.
+          </p>
+          <div class="process-media">
+            <video src="vid4.mp4" controls preload="metadata" playsinline></video>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Seven-Segment Display Mini Project</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
